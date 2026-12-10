@@ -122,6 +122,29 @@ font-size:13px;
 </section>
 
 <main>
+  
+<section id="search" style="margin:20px 0;">
+  <h2 class="section-title">Search Articles</h2>
+  <input type="search" placeholder="Search articles..." aria-label="Search articles"
+    style="width:100%;padding:15px;border:2px solid #0284c7;border-radius:8px;font-size:16px;"
+    oninput="searchArticles(this.value)">
+  <p id="searchMessage" aria-live="polite"></p>
+</section>
+
+<script>
+function searchArticles(value) {
+  const query = value.trim().toLowerCase();
+  let found = 0;
+  document.querySelectorAll('#articles article').forEach(article => {
+    const match = article.textContent.toLowerCase().includes(query);
+    article.style.display = match ? '' : 'none';
+    if (match) found++;
+  });
+  document.getElementById('searchMessage').textContent =
+    query ? found + ' article(s) found' : '';
+}
+</script>
+
 <section id="categories">
 <h2 class="section-title">Explore Categories</h2>
 <div class="grid">
